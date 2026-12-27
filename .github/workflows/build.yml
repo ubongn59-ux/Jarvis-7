@@ -12,7 +12,21 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unzip project
-        run: unzip -o ./*.zip -d project
+        run: unzip -o ./jarvis-*.zip -d project
+
+      - name: Add sherpa-onnx library
+        run: |
+          mkdir -p project/app/libs
+          AAR=project/app/libs/sherpa-onnx-1.12.29.aar
+          if [ -f sherpa-onnx-1.12.29.aar ]; then
+            cp sherpa-onnx-1.12.29.aar "$AAR"
+          else
+            BASE=https://huggingface.co/csukuangfj/sherpa-onnx-libs/resolve/main/android/aar
+            curl -fL --retry 3 -o "$AAR" "$BASE/1.12.29/sherpa-onnx-1.12.29.aar" \
+              || curl -fL --retry 3 -o "$AAR" "$BASE/sherpa-onnx-1.12.29.aar" \
+              || { echo "Could not download sherpa-onnx-1.12.29.aar. Upload it to the repo root."; exit 1; }
+          fi
+          ls -lh "$AAR"
 
       - name: Remove optional toolchain plugin
         working-directory: project
