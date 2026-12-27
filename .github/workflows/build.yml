@@ -51,5 +51,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: jarvis-3-apk
+          name: jarvis-2-apk
           path: project/app/build/outputs/apk/debug/*.apk
