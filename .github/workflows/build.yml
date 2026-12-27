@@ -21,9 +21,7 @@ jobs:
           if [ -f sherpa-onnx-1.12.29.aar ]; then
             cp sherpa-onnx-1.12.29.aar "$AAR"
           else
-            BASE=https://huggingface.co/csukuangfj/sherpa-onnx-libs/resolve/main/android/aar
-            curl -fL --retry 3 -o "$AAR" "$BASE/1.12.29/sherpa-onnx-1.12.29.aar" \
-              || curl -fL --retry 3 -o "$AAR" "$BASE/sherpa-onnx-1.12.29.aar" \
+            curl -fL --retry 3 -o "$AAR" "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.29/sherpa-onnx-1.12.29.aar" \
               || { echo "Could not download sherpa-onnx-1.12.29.aar. Upload it to the repo root."; exit 1; }
           fi
           ls -lh "$AAR"
